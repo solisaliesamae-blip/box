@@ -1,0 +1,142 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<title>Gift Box Message</title>
+<link href="https://fonts.googleapis.com/css2?family=Great Vibes&display=swap" rel="stylesheet">
+
+<style>
+    body {
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        height: 100vh;
+        background: #f3f3f3;
+        font-family: 'Great Vibes', cursive;
+        margin: 0;
+        overflow: hidden;
+    }
+
+    .gift-container {
+        text-align: center;
+        position: relative;
+    }
+
+    .tap-text {
+        margin-top: 15px;
+        font-size: 32px;
+        color: #7a4ea3;
+    }
+
+    .gift-box {
+        width: 250px;
+        height: 250px;
+        background-image: url('1.jpeg');
+        background-size: cover;
+        background-position: center;
+
+        border-radius: 12px;
+        position: relative;
+        cursor: pointer;
+        box-shadow: 0 4px 12px rgba(0,0,0,0.25);
+        transition: opacity 0.5s ease, transform 0.5s ease;
+        overflow: visible;
+        z-index: 10;
+    }
+
+    .open .gift-box {
+        opacity: 0;
+        transform: scale(0.8);
+        pointer-events: none;
+    }
+
+    .gift-box:hover {
+        transform: scale(1.03);
+    }
+    .message {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 100vw;
+        height: 100vh;
+
+        display: flex;
+        justify-content: center;
+        align-items: center;
+
+        padding: 40px;
+        box-sizing: border-box;
+
+        background-image: url('n.jpeg');
+        background-size: cover;
+        background-position: center;
+
+        transform: scaleY(0);
+        transform-origin: top;
+        transition: transform 0.6s ease;
+
+        color: black;
+        font-size: clamp(24px, 5vw, 46px);
+        line-height: 1.4;
+        text-align: center;
+        z-index: 5;
+
+        overflow-y: auto;
+        cursor: pointer;
+    }
+
+    .open .message {
+        transform: scaleY(1);
+    }
+
+    .back-cue {
+        position: absolute;
+        bottom: 20px;
+        width: 100%;
+        text-align: center;
+        font-size: 28px;
+        color: black;
+        opacity: 0;
+        transition: opacity 0.4s ease;
+        pointer-events: none;
+    }
+
+    .open .back-cue {
+        opacity: 1;
+    }
+
+</style>
+
+<script>
+function openGift() {
+    document.body.classList.toggle('open');
+}
+</script>
+</head>
+
+<body>
+
+<div class="message" onclick="openGift()">
+    Good evening, baby. I hope you have a good day.  
+    I know you're tired right now take a rest, don’t worry about me.  
+    I'm always yours po, ga wait rako nimo dre.  
+    I'm sorry if maorani akong makaya po. <br><br>
+
+    I love you so much as always ayg kalimot ana.  
+    Ikaw permi, way lain po I love all of you po you're so pogi kaya mwuaps 💋💋💋<br><br>
+
+    Take care always and pagkaon if maabot naka po.  
+    Then rest nako hehe.  
+    I miss you very much baby mwuaps 💋💋
+</div>
+
+<div class="back-cue">Tap anywhere to go back</div>
+
+<div class="gift-container">
+    <div class="gift-box" onclick="openGift()">
+    </div>
+    <div class="tap-text">Tap the box</div>
+</div>
+
+</body>
+</html>
